@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결혼식 사회 | 두 분이 원하는 장면을 함께 준비합니다</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #243b37; background: #edf4f1; line-height: 1.6; }
+main { max-width: 1080px; margin: auto; padding: 48px 20px; }
+h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.2; margin: 0 0 16px; }
+h2 { margin-top: 0; }
+header { margin-bottom: 28px; }
+.layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+section { background: white; border: 1px solid #cbdad4; border-radius: 20px; padding: 24px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e2ebe7; }
+input[type=checkbox] { accent-color: #276454; width: 18px; height: 18px; vertical-align: middle; margin-right: 6px; }
+input[type=number] { width: 76px; font: inherit; border: 1px solid #98b0a8; border-radius: 6px; padding: 5px; }
+button { font: inherit; font-weight: 650; color: white; background: #245b4e; padding: 9px 16px; border: 0; border-radius: 9px; cursor: pointer; }
+.secondary { background: #e5efeb; color: #245b4e; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+output { display: block; font-size: 2.25rem; font-weight: 750; }
+label { cursor: pointer; }
+.note { color: #47635c; }
+textarea { width: 100%; min-height: 140px; padding: 10px; border: 1px solid #98b0a8; border-radius: 8px; font: inherit; }
+.intro { margin-top: 20px; }
+.hero { background: #173e35; color: #f5f5e9; border-radius: 24px; padding: clamp(26px, 6vw, 64px); }
+.hero p { max-width: 40rem; }
+.hero a { display: inline-block; background: #e1f2e9; color: #173e35; padding: 10px 16px; border-radius: 9px; font-weight: 700; text-decoration: none; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; margin-bottom: 36px; }
+.services section p { margin-bottom: 0; }
+.tool-heading { margin-top: 40px; }
+#extras input[type=text] { min-width: 0; width: 100%; font: inherit; padding: 5px; border: 1px solid #98b0a8; border-radius: 6px; }
+#extras input[type=number], #extras button { flex-shrink: 0; }
+.extra-action { margin-top: 12px; }
+@media (max-width: 720px) { .layout { grid-template-columns: 1fr; } main { padding-top: 28px; } }
+body { background: #f9f7f2; color: #282b25; }
+main { max-width: 1200px; padding-top: 0; }
+.site-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 21px 0; }
+.site-nav a { color: inherit; text-decoration: none; }
+.site-nav div { display: flex; gap: clamp(10px, 2vw, 28px); font-size: .9rem; }
+.wordmark { font-family: Georgia, 'Batang', serif; font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+.hero { position: relative; min-height: 510px; display: flex; flex-direction: column; justify-content: center; align-items: start; background: linear-gradient(90deg, #171711e8, #17171163 70%, #17171118), url('wedding-hall.png') center 58% / cover; border-radius: 4px; padding: clamp(30px, 7vw, 84px); }
+.hero h1 { font-family: 'Batang', Georgia, serif; font-weight: 600; font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.28; letter-spacing: -.05em; }
+.hero p { max-width: 31rem; }
+.hero .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.hero a, .hero button, #contact button { border-radius: 3px; padding: 10px 16px; }
+#contact button:disabled { opacity: .65; cursor: default; }
+.hero a { background: #f9f7f2; color: #282b25; }
+.hero button { background: #29291ec9; border: 1px solid #ffffffa6; color: white; }
+.services { display: block; margin: 50px 0; }
+.services > h2 { font: 600 clamp(1.65rem, 3vw, 2.35rem) 'Batang', Georgia, serif; }
+.services dl { margin: 0; border-top: 1px solid #cfcbbf; }
+.services dl div { display: grid; grid-template-columns: minmax(145px, 1fr) 3fr; gap: 12px; padding: 15px 0; border-bottom: 1px solid #cfcbbf; }
+.services dt { font-weight: 750; }
+.services dd { margin: 0; }
+#contact { background: #eeebe0; border: 0; border-radius: 4px; padding: clamp(24px, 4vw, 40px); }
+dialog { width: min(100% - 32px, 720px); max-height: min(70dvh, 560px); overflow: auto; border: 0; border-radius: 14px; background: #f6f5ef; color: #282b25; padding: 0 16px 16px; }
+dialog::backdrop { background: #171711a3; }
+.dialog-head { position: sticky; top: 0; z-index: 1; background: #f6f5ef; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; margin: 0; }
+.dialog-head h2 { margin: 0; font-size: 1.2rem; }
+dialog .layout { gap: 12px; }
+dialog section { padding: 14px; border-radius: 10px; }
+dialog section h2 { font-size: 1rem; margin-bottom: 8px; }
+dialog .row { padding-block: 6px; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 720px) {
+  .hero { min-height: 450px; }
+  .services dl div { grid-template-columns: 1fr; gap: 4px; }
+  dialog { width: calc(100% - 24px); padding-inline: 12px; }
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="softly.css">
+</head>
+<body>
+<main>
+  <nav class="site-nav" aria-label="주 메뉴">
+    <a class="wordmark" href="#" aria-label="결혼식 사회 홈"><span aria-hidden="true"></span> Wedding MC</a>
+    <div><a href="#service">진행 안내</a><a href="#contact">섭외 안내</a></div>
+    <button type="button" data-open-planner>식순 계산기</button>
+  </nav>
+  <header class="hero">
+    <div class="hero-art" aria-hidden="true"></div>
+    <h1>두 분이 그리는 결혼식<br><span lang="en">Your day, your way.</span></h1>
+    <p>입장부터 부모님 인사까지, 두 분이 원하는 진행을 함께 정하고 대본과 리허설에서 맞춥니다.</p>
+    <div class="hero-actions"><a href="#contact">섭외 안내 보기</a><button type="button" data-open-planner>무료 식순 계산기</button></div>
+  </header>
+  <div class="services" id="service">
+    <div class="feature-heading" data-reveal>
+      <h2>예식은 이렇게 준비합니다</h2>
+    </div>
+    <dl>
+      <div data-reveal><dt>사전 통화</dt><dd>입장 분위기와 부모님께 전할 말처럼, 두 분이 중요하게 생각하는 순간부터 이야기합니다.</dd></div>
+      <div data-reveal><dt>대본과 리허설</dt><dd>식순별 멘트를 작성하고, 현장에서 진행 순서와 타이밍을 미리 맞춥니다.</dd></div>
+      <div data-reveal><dt>당일 사회</dt><dd>함께 정한 식순에 맞춰 예의 있고 또렷하게 진행합니다.</dd></div>
+    </dl>
+  </div>
+  <section class="experience" data-reveal aria-labelledby="experience-title">
+    <h2 id="experience-title">우리 예식, 미리 그려보기</h2>
+    <p>원하는 장면을 정리하고, 식순에 담아 본식 시간을 확인해 보세요.</p>
+    <div class="previews">
+      <article class="preview side"><h3>원하는 분위기</h3><p>예를 들어, 입장은 차분하게.</p><img src="wedding-hall.png" alt="따뜻한 조명과 꽃으로 꾸며진 예식장 예시"></article>
+      <article class="preview center"><h3>예상 본식 시간</h3><strong>31분 <small>±2분</small></strong><p>기본 식순을 모두 선택한 경우</p><button type="button" data-open-planner>내 식순 계산하기</button></article>
+      <article class="preview side"><h3>리허설에서 확인할 것</h3><ul><li>부모님 호칭과 소개 순서</li><li>입장 멘트와 음악 시작</li><li>두 분이 움직이는 타이밍</li></ul></article>
+    </div>
+  </section>
+  <section class="faq" data-reveal aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <details><summary>식순이 정해지기 전에도 상담할 수 있나요?</summary><p>예식일과 지역, 원하는 분위기부터 알려주세요. 입장이나 부모님 인사처럼 신경 쓰이는 장면부터 함께 이야기할 수 있어요.</p></details>
+    <details><summary>계산기에 없는 식순도 더할 수 있나요?</summary><p>‘기타 식순 추가’를 눌러 식중 영상처럼 직접 준비한 순서의 이름과 시간을 입력할 수 있어요.</p></details>
+    <details><summary>예상 시간에 사진 촬영도 포함되나요?</summary><p>계산기는 선택한 본식 순서를 합산합니다. 리허설과 사진 촬영 시간이 대관에 포함되는지는 예식장에 확인해 주세요.</p></details>
+  </section>
+  <footer id="contact">
+    <div class="contact-icon" aria-hidden="true"></div>
+    <h2>결혼식 사회 섭외</h2>
+    <p>예식일과 지역, 꼭 살리고 싶은 장면을 바탕으로 진행 가능 여부와 준비 범위를 안내합니다.</p>
+    <p class="note">카카오톡 상담 링크와 목소리 샘플은 추후 연결합니다.</p>
+    <button type="button" disabled>상담하기</button>
+    <nav aria-label="하단 메뉴"><a href="#service">진행 안내</a><button type="button" data-open-planner>무료 식순 계산기</button></nav>
+  </footer>
+  <dialog id="planner" aria-labelledby="planner-title">
+  <header class="dialog-head">
+    <div class="planner-heading">
+      <h2 id="planner-title">우리 예식 식순</h2>
+      <p>하고 싶은 순서를 골라보세요.</p>
+    </div>
+    <form method="dialog"><button type="submit" class="secondary" autofocus>닫기</button></form>
+  </header>
+  <div class="planner-total">
+    <div><span>예상 본식 시간</span><p id="selection-count"></p></div>
+    <output id="total" aria-live="polite"></output>
+  </div>
+  <div class="layout">
+    <section class="planner-picker" aria-labelledby="choose">
+      <h2 id="choose">식순 고르기</h2>
+      <div class="actions">
+        <button type="button" class="secondary" id="all">기본 식순 선택</button>
+        <button type="button" class="secondary" id="none">모두 해제</button>
+      </div>
+      <div id="items"></div>
+      <div id="extras"></div>
+      <button type="button" class="secondary extra-action" id="add-extra">기타 식순 추가</button>
+    </section>
+    <div class="planner-side">
+      <section aria-labelledby="result">
+        <h2 id="result">예식장 시간과 비교</h2>
+        <label class="limit-field" for="limit">본식 가능 시간 <span><input id="limit" type="number" min="1" step="1" placeholder="예: 30"> 분</span></label>
+        <p id="comparison" aria-live="polite"></p>
+        <p id="adjustment" class="note" hidden>시간을 줄여야 한다면 꼭 하고 싶은 순서를 먼저 남기고, 나머지 순서 중 조정할 수 있는 것이 있는지 확인해 보세요.</p>
+        <p class="note">리허설과 사진 촬영이 본식 시간에 포함되는지 예식장에 확인해 주세요.</p>
+      </section>
+      <section aria-labelledby="sharing">
+        <h2 id="sharing">식순 공유</h2>
+        <details id="summary-detail">
+          <summary>선택한 식순 보기</summary>
+          <ol id="sequence"></ol>
+          <textarea id="summary" aria-label="상담에 보낼 식순 요약" readonly hidden></textarea>
+        </details>
+        <button type="button" id="copy">상담용 식순 복사하기</button>
+        <p id="copy-status" role="status"></p>
+      </section>
+      <p><a href="#contact" id="planner-contact">아직 사회자를 찾고 계신가요? 섭외 안내 보기</a></p>
+    </div>
+  </div>
+  </dialog>
+</main>
+<script>
+const ceremony = [
+  ['개식사', 1], ['화촉점화 · 양가 어머님 입장', 3], ['신랑 입장', 2],
+  ['신부 입장', 3], ['신랑신부 맞절', 2], ['혼인서약', 2],
+  ['예물교환 · 화동 없음', 2], ['성혼선언 · 사회자', 2], ['축사 또는 덕담', 3],
+  ['축가', 4], ['양가 부모님 인사', 3], ['내빈 인사', 2], ['행진', 1], ['폐회사', 1],
+];
+const byId = (id) => document.getElementById(id);
+const planner = byId('planner');
+document.querySelectorAll('[data-open-planner]').forEach((button) => {
+  button.addEventListener('click', () => planner.showModal());
+});
+byId('planner-contact').addEventListener('click', () => planner.close());
+const items = byId('items');
+const rows = ceremony.map(([name, minutes]) => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  const label = document.createElement('label');
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.checked = true;
+  label.append(checkbox, name);
+  const durationLabel = document.createElement('span');
+  durationLabel.textContent = minutes + '분';
+  label.append(durationLabel);
+  row.append(label);
+  items.append(row);
+  return { name, minutes, checkbox };
+});
+const extras = new Map();
+
+function addExtra() {
+  const row = document.createElement('div');
+  row.className = 'row';
+  const name = document.createElement('input');
+  name.type = 'text';
+  name.maxLength = 80;
+  name.placeholder = '예: 식중 영상';
+  name.setAttribute('aria-label', '기타 식순 이름');
+  const time = document.createElement('input');
+  time.type = 'number';
+  time.min = '1';
+  time.step = '1';
+  time.placeholder = '분';
+  time.setAttribute('aria-label', '기타 식순 시간(분)');
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'secondary';
+  remove.textContent = '삭제';
+  remove.addEventListener('click', () => {
+    extras.delete(row);
+    row.remove();
+    render();
+  });
+  extras.set(row, {name, time});
+  row.append(name, time, remove);
+  byId('extras').append(row);
+  name.focus();
+}
+
+function render() {
+  const selected = rows.filter(({ checkbox }) => checkbox.checked);
+  const extraItems = [...extras.values()]
+    .filter(({ name, time }) => name.value.trim() && time.validity.valid && time.value !== '')
+    .map(({ name, time }) => ({name: name.value.trim(), minutes: time.valueAsNumber}));
+  const closingIndex = selected.findIndex(({ name }) => name === '폐회사');
+  selected.splice(closingIndex === -1 ? selected.length : closingIndex, 0, ...extraItems);
+  const total = selected.reduce((sum, item) => sum + item.minutes, 0);
+  const limit = byId('limit');
+  const available = limit.validity.valid && limit.value !== '' ? limit.valueAsNumber : null;
+  const over = available !== null && total > available;
+  let comparison = '본식 시간을 입력하면 선택한 식순과 비교할 수 있어요.';
+  if (available !== null) {
+    const difference = Math.abs(available - total);
+    comparison = over ? `기준 예상 시간보다 본식 시간이 ${difference}분 짧아요.` : `기준 예상 시간으로는 약 ${difference}분 남아요.`;
+    if (!over && difference < 2) comparison += ' 진행에 따라 시간이 넘칠 수 있어요.';
+  }
+  byId('total').textContent = selected.length ? `${total}분 ±2분` : '식순을 선택해 주세요';
+  byId('selection-count').textContent = `${selected.length}개 순서 선택`;
+  byId('comparison').textContent = selected.length ? comparison : '';
+  byId('comparison').setAttribute('data-over', String(over));
+  byId('adjustment').hidden = !over;
+  const entries = selected.map(({ name, minutes }) => `${name} · 약 ${minutes}분`);
+  byId('sequence').replaceChildren(...entries.map((entry) => {
+    const item = document.createElement('li');
+    item.textContent = entry;
+    return item;
+  }));
+  const summary = selected.length ? ['[결혼식 사회 상담용 식순]', ...entries.map((entry, index) => `${index + 1}. ${entry}`), `예상 본식 시간: ${total}분 (±2분)`] : [];
+  if (selected.length && available !== null) summary.push(`예식장 안내 본식 시간: ${available}분`, comparison);
+  byId('summary').value = summary.join('\n');
+  byId('copy').disabled = !selected.length;
+  byId('copy-status').textContent = '';
+}
+
+function selectPreset(useDefaults) {
+  for (const row of rows) {
+    row.checkbox.checked = useDefaults;
+  }
+  if (!useDefaults) {
+    extras.clear();
+    byId('extras').replaceChildren();
+  }
+  render();
+}
+
+items.addEventListener('input', render);
+byId('extras').addEventListener('input', render);
+byId('add-extra').addEventListener('click', addExtra);
+byId('limit').addEventListener('input', render);
+byId('all').addEventListener('click', () => selectPreset(true));
+byId('none').addEventListener('click', () => selectPreset(false));
+byId('copy').addEventListener('click', async () => {
+  const summary = byId('summary');
+  try {
+    await navigator.clipboard.writeText(summary.value);
+    byId('copy-status').textContent = '상담용 식순을 복사했어요.';
+  } catch {
+    byId('summary-detail').open = true;
+    summary.hidden = false;
+    summary.focus();
+    summary.select();
+    byId('copy-status').textContent = '선택한 내용을 복사해 상담 메시지에 붙여 넣어 주세요.';
+  }
+});
+render();
+planner.showModal();
+
+if (typeof IntersectionObserver === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll('[data-reveal]').forEach((element) => {
+    element.classList.add('waiting');
+    observer.observe(element);
+  });
+}
+</script>
+</body>
+</html>
